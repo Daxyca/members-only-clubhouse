@@ -1,0 +1,53 @@
+# Exclusive Clubhouse
+
+An exclusive clubhouse where your members can write anonymous posts. Inside the clubhouse, members can see who the author of a post is, but outside they can only see the story and wonder who wrote it.
+
+
+## Roadmap
+
+### MVP
+
+  - [x] 
+  - [x] 
+  - [x] 
+
+### Version 2
+  - [x] Use external database.
+  - [x] Deploy online.
+  - [x] Add page styling.
+
+## Tasks
+
+  - [/] Set up initial packages, readme, and project plan.
+  - [1] Draft database tables.
+    - [4] isMember should be granted after entering secret pass code.
+    - [8] isAdmin (optional) can be granted on sign-up, or another secret pass code, or manually editing the database.
+  - [2] Create database tables.
+  - [2] Create database scripts.
+  - [x] Draft GET and POST routes.
+    - [3] Create sign-up form. (GET/POST)
+    - [5] Create log-in form. (GET/POST)
+    - [6] Create new-message form. (GET/POST)
+  - [x] Create routes. (Use res.send() as placeholder.)
+  - [3] Create sign-up form.
+  - [3] Use `bcrypt` to secure passwords.
+  - [3] Add custom validator to confirm password field.
+  - [4] Membership should be granted after entering secret pass code.
+  - [x] Membership is not needed to create messages.
+  - [5] Create log-in form.
+  - [6] Create new-message form.
+  - [6] Create new-message button that leads to the form.
+  - [x] Add authentication.
+  - [7] Message author and date must be hidden from non-members.
+  - [8] isAdmin can be granted on sign-up, or another secret pass code, or manually editing the database.
+  - [9] Admin can see delete message button.
+  - [9] Admin can delete messages.
+  - [x] Create views.
+  - [x] Create controllers.
+  - [x] Add page not found route (404).
+  - [x] Add basic error handler (500).
+  - [x] Add server-side validation.
+  - [?] Create object for mock data.
+
+## Finished Tasks
+
