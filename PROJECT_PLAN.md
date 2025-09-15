@@ -25,18 +25,18 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
   - [/] Create database tables.
   - [/] Create database scripts.
   - [/] Draft GET and POST routes.
-    - [3] Create sign-up form. (GET/POST)
-    - [5] Create log-in form. (GET/POST)
-    - [6] Create new-message form. (GET/POST)
+    - [/] Create sign-up form. (GET/POST)
+    - [/] Create log-in form. (GET/POST)
+    - [/] Create new-message form. (GET/POST)
   - [/] Create routes. (Use res.send() as placeholder.)
-  - [3] Create sign-up form.
+  - [/] Create sign-up form.
   - [3] Use `bcrypt` to secure passwords.
   - [3] Add custom validator to confirm password field.
   - [4] Membership should be granted after entering secret pass code.
   - [x] Membership is not needed to create messages.
-  - [5] Create log-in form.
-  - [6] Create new-message form.
-  - [6] Create new-message button that leads to the form.
+  - [/] Create log-in form.
+  - [/] Create new-message form.
+  - [/] Create new-message button/link that leads to the form.
   - [x] Add authentication.
   - [7] Message author and date must be hidden from non-members.
   - [8] isAdmin can be granted on sign-up, or another secret pass code, or manually editing the database.
