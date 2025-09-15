@@ -7,10 +7,10 @@
       <h1>Create new message</h1>
       <form action="/messages/new" method="post">
         <label for="title">Title: 
-          <input type="text" name="title" id="title">
+          <input type="text" name="title" id="title" placeholder="Untitled">
         </label>
         <label for="body">Message: 
-          <input type="text" name="body" id="body">
+          <input type="text" name="body" id="body" minlength="10" required>
         </label>
         <button type="submit">Create</button>
       </form>
