@@ -5,6 +5,12 @@
     <%- include("header") %>
     <main>
       <h1>Join membership</h1>
+      <form action="/membership" method="post">
+        <label for="membership-code">Membership Code: 
+          <input type="text" name="membership-code" id="membership-code">
+        </label>
+        <button type="submit">Join</button>
+      </form>
     </main>
   </body>
 </html>
