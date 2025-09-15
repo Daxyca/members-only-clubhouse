@@ -7,14 +7,15 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
 
 ### MVP
 
-  - [x] 
-  - [x] 
-  - [x] 
+  - [x] Register and users able to log in.
+  - [x] Non-members see anonymous messages.
+  - [x] Members see messages with authors and dates.
+  - [x] Admins can delete messages.
 
 ### Version 2
+  - [x] Add page styling.
   - [x] Use external database.
   - [x] Deploy online.
-  - [x] Add page styling.
 
 ## Finished Tasks
 
@@ -35,8 +36,17 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
   - [/] Create new-message form.
   - [/] Create new-message button/link that leads to the form.
   - [/] Add authentication.
+  - [/] Add page not found route (404).
+  - [/] Add basic error handler (500).
+  - [/] Add server-side validation.
   - [/] Membership should be granted after entering secret pass code.
   - [/] isAdmin can be granted on sign-up, or another secret pass code, or manually editing the database.
+  - [/] Update views for message board.
+    - [/] Get all messages and view.
+    - [/] Show author and date.
+    - [/] Anonymize author and hide date for non-members.
+    - [/] Show author and date for members.
+  - [/] Message author and date must be hidden from non-members.
 
 ## Pending
 
@@ -51,17 +61,5 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
       - [/] Join Member
       - [/] Grant Admin
       - [x] Delete Message
-  - [-] Update views for message board.
-    - [/] Get all messages and view.
-    - [x] Show author and date.
-    - [x] Anonymize author and hide date for non-members.
-    - [x] Show author and date for members.
-  - [7] Message author and date must be hidden from non-members.
   - [9] Admin can see delete message button.
   - [9] Admin can delete messages.
-  - [x] Create views.
-  - [x] Create controllers.
-  - [x] Add page not found route (404).
-  - [x] Add basic error handler (500).
-  - [x] Add server-side validation.
-  - [?] Create object for mock data.

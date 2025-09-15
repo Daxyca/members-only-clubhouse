@@ -6,8 +6,20 @@
     <main>
       <h1>Message board</h1>
       <% for( let index = 0; index < messages.length; index++ ) { %>
-        <h2 class="message-title <%= messages[index].title || `untitled` %>" ><%= messages[index].title || "(Untitled)" %></h2>
+        <h2 class="message-title<%= messages[index].title ? '' : ' missing' %>" >
+          <%= messages[index].title || "(Untitled)" %>
+        </h2>
         <p><%= messages[index].body %></p>
+        <p>Author: 
+          <span<% locals.currentUser.is_member ? '' : ' class="missing"' %>>
+            <%= locals.currentUser.is_member ? messages[index].username : "anonymous" %>
+          </span>
+        </p>
+        <p>Date created: 
+          <span<% locals.currentUser.is_member ? '' : ' class="missing"' %>>
+            <%= locals.currentUser.is_member ? messages[index].created_at : "-"  %>
+          </span>
+        </p>
       <% } %>
     </main>
   </body>

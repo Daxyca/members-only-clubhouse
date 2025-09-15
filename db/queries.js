@@ -1,7 +1,7 @@
 import dbquery from "./index.js";
 
 export async function getAllMessages() {
-  const { rows } = await dbquery(`SELECT * FROM messages`);
+  const { rows } = await dbquery(`SELECT ms.title, ms.body, ms.created_at, mb.username FROM messages as ms JOIN members as mb ON ms.member_id = mb.id`);
   return rows;
 }
 
