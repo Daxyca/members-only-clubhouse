@@ -9,8 +9,8 @@ CREATE TABLE IF NOT EXISTS
     id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
     username VARCHAR(255) UNIQUE,
     password VARCHAR(255),
-    isMember BOOLEAN DEFAULT FALSE,
-    isAdmin BOOLEAN DEFAULT FALSE
+    is_member BOOLEAN DEFAULT FALSE,
+    is_admin BOOLEAN DEFAULT FALSE
   );
 
 CREATE TABLE IF NOT EXISTS
@@ -25,13 +25,11 @@ CREATE TABLE IF NOT EXISTS
 
 -- INSERT ROWS
 INSERT INTO
-  members (username, password, isMember, isAdmin)
+  members (username, password, is_member, is_admin)
 VALUES
-  ('123456', '$2b$10$XQ6QUOyT96twPSowQ/kBzOo6u5tLjdQ5E5jNLYyxioFV3ksUgrVue', false, false),
-  ('test', 'test', false, false),
-  ('member', 'member', true, false),
-  ('admin', 'admin', true, true);
--- 
+  ('user', '$2b$10$XQ6QUOyT96twPSowQ/kBzOo6u5tLjdQ5E5jNLYyxioFV3ksUgrVue', false, false),
+  ('member', '$2b$10$XQ6QUOyT96twPSowQ/kBzOo6u5tLjdQ5E5jNLYyxioFV3ksUgrVue', true, false),
+  ('admin', '$2b$10$XQ6QUOyT96twPSowQ/kBzOo6u5tLjdQ5E5jNLYyxioFV3ksUgrVue', true, true);
 
 INSERT INTO
   messages (title, body, member_id)

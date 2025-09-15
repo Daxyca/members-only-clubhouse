@@ -3,11 +3,37 @@ import * as dbqueries from "../db/queries.js";
 import bcrypt from "bcryptjs";
 import passport from "passport";
 
+export function isAuth(req, res, next) {
+  if (req.isAuthenticated()) {
+    next();
+  } else {
+    return res.status(401).render("errors/401");
+  }
+}
+
+export function isMember(req, res, next) {
+  if (req.isAuthenticated() && req.user.is_member) {
+    next();
+  } else {
+    return res.status(401).render("errors/401");
+  }
+}
+
+export function isAdmin(req, res, next) {
+  if (req.isAuthenticated() && req.user.is_admin) {
+    next();
+  } else {
+    return res.status(401).render("errors/401");
+  }
+}
+
 export function indexGet(req, res) {
   res.render("index");
 }
 
 export async function messagesGet(req, res) {
+  // Non-member View
+  // Member View
   const messages = await dbqueries.getAllMessages();
   res.render("messages/index", { messages })
 }
@@ -46,8 +72,8 @@ export function registerGet(req, res) {
 
 const registerValidation = [
   body("username").trim()
-    .isLength({ min: 2 })
-    .withMessage("Username must be at least 2 characters long.").bail()
+    .isLength({ min: 3 })
+    .withMessage("Username must be at least 3 characters long.").bail()
     .isAlphanumeric()
     .withMessage("Username must be alphanumeric!").bail()
     .custom(async (username) => {
