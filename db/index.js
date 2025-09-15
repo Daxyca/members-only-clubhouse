@@ -9,7 +9,7 @@ export const pgPool = new Pool({
 });
 
 export default async function query(queryStr, params) {
-  console.log(queryStr);
-  const queryReturn = await pgPool.query(queryStr, params);
-  return queryReturn;
+  console.log("DB Query:", queryStr);
+  const queryResponse = await pgPool.query(queryStr, params);
+  return queryResponse;
 }
