@@ -5,14 +5,8 @@
     <%- include("header") %>
     <main>
       <h1>Register</h1>
+      <%- include("partials/validationErrors") %>
       <form action="/register" method="post">
-        <% if (locals.errors) { %>
-          <ul>
-            <% errors.forEach((error) => { %>
-              <li><%= error.msg %></li>
-            <% }) %>
-          </ul>
-        <% } %>
         <label for="username">Username: 
           <input type="text" name="username" id="username" minlength="3" required>
         </label>

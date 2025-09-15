@@ -5,6 +5,7 @@
     <%- include("../header") %>
     <main>
       <h1>Create new message</h1>
+      <%- include("../partials/validationErrors") %>
       <form action="/messages/new" method="post">
         <label for="title">Title: 
           <input type="text" name="title" id="title" placeholder="Untitled">

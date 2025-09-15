@@ -5,6 +5,7 @@
     <%- include("header") %>
     <main>
       <h1>Join membership</h1>
+      <%- include("partials/validationErrors") %>
       <form action="/membership" method="post">
         <label for="membership-code">Membership Code: 
           <input type="text" name="membership-code" id="membership-code">
