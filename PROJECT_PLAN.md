@@ -20,8 +20,6 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
 
   - [/] Set up initial packages, readme, and project plan.
   - [/] Draft database tables.
-    - [-] isMember should be granted after entering secret pass code.
-    - [-] isAdmin (optional) can be granted on sign-up, or another secret pass code, or manually editing the database.
   - [/] Create database tables.
   - [/] Create database scripts.
   - [/] Draft GET and POST routes.
@@ -36,7 +34,7 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
     - POST requests
       - [/] Register User
         - [/] Use `bcrypt` to secure passwords.
-      - [x] Login User
+      - [/] Login User
       - [x] New Message
       - [x] Join Member
       - [x] Grant Admin
@@ -46,7 +44,7 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
     - [x] Get all messages and view.
     - [x] Anonymize author and hide date for non-members.
     - [x] Show author and date for members.
-  - [3] Add custom validator to confirm password field.
+  - [/] Add custom validator to confirm password field.
   - [4] Membership should be granted after entering secret pass code.
   - [x] Membership is not needed to create messages.
   - [/] Create log-in form.

@@ -1,6 +1,7 @@
 import { body, matchedData, validationResult } from "express-validator";
 import * as dbqueries from "../db/queries.js";
 import bcrypt from "bcryptjs";
+import passport from "passport";
 
 export function indexGet(req, res) {
   res.render("index");
@@ -80,7 +81,7 @@ export const registerPost = [
     const data = matchedData(req);
     const passwordHash = await bcrypt.hash(data.password, 10);
     await dbqueries.insertUser(data.username, passwordHash);
-    res.render("login", { success: "Successfully registered. You may now log in." });
+    res.redirect("/login");
   }
 ];
 
@@ -88,10 +89,18 @@ export function loginGet(req, res) {
   res.render("login")
 }
 
-export function loginPost(req, res) {
-  
+export function loginPost(req, res, next) {
+  passport.authenticate('local', {
+    failureRedirect: "/login",
+    successRedirect: "/messages"
+  })(req, res, next);
 }
 
 export function logoutGet(req, res) {
-  res.redirect("/")
+  req.logout((err) => {
+    if (err) {
+      console.error(err);
+    }
+    res.redirect("/")
+  });
 }

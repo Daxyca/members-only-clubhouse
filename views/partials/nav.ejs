@@ -2,24 +2,32 @@
   <ul>
     <li><a href="/messages">
         Messages
+    </a></li>
+    <% if (locals.currentUser) { %>
+      <li><a href="/messages/new">
+          New Message
       </a></li>
-    <li><a href="/messages/new">
-        New Message
+      <li><a href="/membership">
+          Membership
+        </a></li>
+      <li><a href="/admin">
+          Admin
       </a></li>
-    <li><a href="/membership">
-        Membership
-      </a></li>
-    <li><a href="/admin">
-        Admin
-      </a></li>
+    <% } %>
     <li><a href="/register">
         Register
-      </a></li>
-    <li><a href="/login">
-        Login
-      </a></li>
+    </a></li>
+    <li>
+      <% if (locals.currentUser) { %>
+        <p class="username-text"><%= currentUser.username %></p>
+      <% } else { %>
+        <a href="/login">
+          Login
+        </a>
+      <% } %>
+    </li>
     <li><a href="/logout">
         Logout
-      </a></li>
+    </a></li>
   </ul>
 </nav>

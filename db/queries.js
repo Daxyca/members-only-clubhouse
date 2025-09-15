@@ -10,8 +10,12 @@ export async function insertMessage(title, body) {
 }
 
 export async function getUser(username) {
-  return await dbquery(`SELECT id FROM members WHERE username = $1`, [username])
+  return await dbquery(`SELECT * FROM members WHERE username = $1`, [username])
 };
+
+export async function getUserById(id) {
+  return await dbquery(`SELECT * FROM members WHERE id = $1`, [id])
+}
 
 export async function insertUser(username, password) {
   return await dbquery(`INSERT INTO members (username, password) VALUES ($1, $2)`, [username, password]);
