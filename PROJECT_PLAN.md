@@ -7,10 +7,10 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
 
 ### MVP
 
-  - [x] Register and users able to log in.
-  - [x] Non-members see anonymous messages.
-  - [x] Members see messages with authors and dates.
-  - [x] Admins can delete messages.
+  - [/] Register and users able to log in.
+  - [/] Non-members see anonymous messages.
+  - [/] Members see messages with authors and dates.
+  - [/] Admins can delete messages.
 
 ### Version 2
   - [x] Add page styling.
@@ -47,10 +47,7 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
     - [/] Anonymize author and hide date for non-members.
     - [/] Show author and date for members.
   - [/] Message author and date must be hidden from non-members.
-
-## Pending
-
-  - [-] Add controller and create query functions for 
+  - [/] Add controller and create query functions for 
     - GET requests
       - [/] Message Board
     - POST requests
@@ -60,6 +57,6 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
       - [/] New Message
       - [/] Join Member
       - [/] Grant Admin
-      - [x] Delete Message
-  - [9] Admin can see delete message button.
-  - [9] Admin can delete messages.
+      - [/] Delete Message
+  - [/] Admin can see delete message button.
+  - [/] Admin can delete messages.

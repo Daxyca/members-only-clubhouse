@@ -64,8 +64,10 @@ export const messagesNewPost = [
   }
 ];
 
-export function messagesDeletePost(req, res) {
-  
+export async function messagesDeletePost(req, res) {
+  const id = req.params.id;
+  await dbqueries.deleteMessage(id);
+  res.redirect("/messages");
 }
 
 export function membershipGet(req, res) {

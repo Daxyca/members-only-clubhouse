@@ -44,4 +44,4 @@ indexRouter.get("/logout", indexController.logoutGet);
 indexRouter.use(indexController.isAdmin)
 
 // Messages
-indexRouter.post("/messages/delete", indexController.messagesDeletePost);
+indexRouter.post("/messages/:id/delete", indexController.messagesDeletePost);

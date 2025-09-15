@@ -66,11 +66,20 @@ SET
 WHERE
   id = 3;
 
+-- DELETE ROW
+DELETE FROM messages
+WHERE
+  id = 1;
+
 -- SELECT ROWS
 SELECT
   *
 FROM
   members;
+SELECT
+  *
+FROM
+  messages;
 
 SELECT
   ms.title,

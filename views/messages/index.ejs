@@ -20,6 +20,11 @@
             <%= locals.currentUser?.is_member ? messages[index].created_at : "-"  %>
           </span>
         </p>
+        <% if (locals.currentUser?.is_admin) { %>
+          <form action="/messages/<%= messages[index].id %>/delete" method="post">
+            <button type="submit" onclick="return confirm('Delete the message?');">Delete Message</button>
+          </form>
+        <% } %>
       <% } %>
     </main>
   </body>
