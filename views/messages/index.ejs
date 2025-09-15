@@ -11,13 +11,13 @@
         </h2>
         <p><%= messages[index].body %></p>
         <p>Author: 
-          <span<% locals.currentUser.is_member ? '' : ' class="missing"' %>>
-            <%= locals.currentUser.is_member ? messages[index].username : "anonymous" %>
+          <span<% locals.currentUser?.is_member ? '' : ' class="missing"' %>>
+            <%= locals.currentUser?.is_member ? messages[index].username : "anonymous" %>
           </span>
         </p>
         <p>Date created: 
-          <span<% locals.currentUser.is_member ? '' : ' class="missing"' %>>
-            <%= locals.currentUser.is_member ? messages[index].created_at : "-"  %>
+          <span<% locals.currentUser?.is_member ? '' : ' class="missing"' %>>
+            <%= locals.currentUser?.is_member ? messages[index].created_at : "-"  %>
           </span>
         </p>
       <% } %>
