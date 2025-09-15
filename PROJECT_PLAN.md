@@ -34,15 +34,18 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
     - GET requests
       - [/] Message Board
     - POST requests
-      - [x] Register User
-        - [3] Use `bcrypt` to secure passwords.
+      - [/] Register User
+        - [/] Use `bcrypt` to secure passwords.
       - [x] Login User
       - [x] New Message
       - [x] Join Member
       - [x] Grant Admin
       - [x] Delete Message
-  - [3] Use `bcrypt` to secure passwords.
-  - [x] Update views for message board.
+  - [/] Use `bcrypt` to secure passwords.
+  - [-] Update views for message board.
+    - [x] Get all messages and view.
+    - [x] Anonymize author and hide date for non-members.
+    - [x] Show author and date for members.
   - [3] Add custom validator to confirm password field.
   - [4] Membership should be granted after entering secret pass code.
   - [x] Membership is not needed to create messages.
