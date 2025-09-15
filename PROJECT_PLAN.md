@@ -24,11 +24,11 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
     - [-] isAdmin (optional) can be granted on sign-up, or another secret pass code, or manually editing the database.
   - [/] Create database tables.
   - [/] Create database scripts.
-  - [x] Draft GET and POST routes.
+  - [/] Draft GET and POST routes.
     - [3] Create sign-up form. (GET/POST)
     - [5] Create log-in form. (GET/POST)
     - [6] Create new-message form. (GET/POST)
-  - [x] Create routes. (Use res.send() as placeholder.)
+  - [/] Create routes. (Use res.send() as placeholder.)
   - [3] Create sign-up form.
   - [3] Use `bcrypt` to secure passwords.
   - [3] Add custom validator to confirm password field.
