@@ -130,7 +130,7 @@ export const registerPost = [
 ];
 
 export function loginGet(req, res) {
-  res.render("login")
+  res.render("login");
 }
 
 export function loginPost(req, res, next) {
@@ -145,6 +145,6 @@ export function logoutGet(req, res) {
     if (err) {
       console.error(err);
     }
-    res.redirect("/")
+    res.redirect("/");
   });
 }

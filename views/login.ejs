@@ -5,9 +5,6 @@
     <%- include("header") %>
     <main>
       <h1>Login</h1>
-      <% if (locals.success) { %>
-        <p><%= success %></p>
-      <% } %>
       <%- include("partials/validationErrors") %>
       <form action="/login" method="post">
         <label for="username">Username: 
