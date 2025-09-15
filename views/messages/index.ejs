@@ -5,6 +5,10 @@
     <%- include("../header") %>
     <main>
       <h1>Message board</h1>
+      <% for( let index = 0; index < messages.length; index++ ) { %>
+        <h1><%= messages[index].title %></h1>
+        <p><%= messages[index].body %></p>
+      <% } %>
     </main>
   </body>
 </html>

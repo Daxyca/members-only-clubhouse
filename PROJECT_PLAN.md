@@ -30,9 +30,9 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
     - [/] Create new-message form. (GET/POST)
   - [/] Create routes. (Use res.send() as placeholder.)
   - [/] Create sign-up form.
-  - [x] Add controller and create query functions for 
+  - [-] Add controller and create query functions for 
     - GET requests
-      - [x] Message Board
+      - [/] Message Board
     - POST requests
       - [x] New Message
       - [x] Delete Message

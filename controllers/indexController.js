@@ -1,9 +1,12 @@
+import { getAllMessages } from "../db/queries.js";
+
 export function indexGet(req, res) {
   res.render("index");
 }
 
-export function messagesGet(req, res) {
-  res.render("messages/index")
+export async function messagesGet(req, res) {
+  const messages = await getAllMessages();
+  res.render("messages/index", { messages })
 }
 
 export function messagesNewGet(req, res) {
