@@ -16,7 +16,7 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
   - [x] Deploy online.
   - [x] Add page styling.
 
-## Tasks
+## Finished Tasks
 
   - [/] Set up initial packages, readme, and project plan.
   - [/] Draft database tables.
@@ -28,6 +28,16 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
     - [/] Create new-message form. (GET/POST)
   - [/] Create routes. (Use res.send() as placeholder.)
   - [/] Create sign-up form.
+  - [/] Add custom validator to confirm password field.
+  - [/] Use `bcrypt` to secure passwords.
+  - [/] Membership is not needed to create messages.
+  - [/] Create log-in form.
+  - [/] Create new-message form.
+  - [/] Create new-message button/link that leads to the form.
+  - [/] Add authentication.
+
+## Pending
+
   - [-] Add controller and create query functions for 
     - GET requests
       - [/] Message Board
@@ -39,19 +49,12 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
       - [x] Join Member
       - [x] Grant Admin
       - [x] Delete Message
-  - [/] Use `bcrypt` to secure passwords.
   - [-] Update views for message board.
     - [/] Get all messages and view.
     - [x] Show author and date.
     - [x] Anonymize author and hide date for non-members.
     - [x] Show author and date for members.
-  - [/] Add custom validator to confirm password field.
   - [4] Membership should be granted after entering secret pass code.
-  - [/] Membership is not needed to create messages.
-  - [/] Create log-in form.
-  - [/] Create new-message form.
-  - [/] Create new-message button/link that leads to the form.
-  - [/] Add authentication.
   - [7] Message author and date must be hidden from non-members.
   - [8] isAdmin can be granted on sign-up, or another secret pass code, or manually editing the database.
   - [9] Admin can see delete message button.
@@ -62,6 +65,3 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
   - [x] Add basic error handler (500).
   - [x] Add server-side validation.
   - [?] Create object for mock data.
-
-## Finished Tasks
-
