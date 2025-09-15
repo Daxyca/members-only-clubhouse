@@ -52,14 +52,14 @@ app.use(indexRouter);
 
 // Page Not Found
 app.get("/*path", (req, res) => {
-  res.status(404).send("Page not found.")
+  res.status(404).render("errors/404");
 });
 
 // Error Handlers
 app.use((err, req, res, next) => {
   console.error(err)
-  res.status(500).send("Some error happened in the server...")
-})
+  res.status(500).render("errors/500");
+});
 
 // Server
 const PORT = 3000;
