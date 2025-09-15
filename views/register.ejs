@@ -6,14 +6,21 @@
     <main>
       <h1>Register</h1>
       <form action="/register" method="post">
+        <% if (locals.errors) { %>
+          <ul>
+            <% errors.forEach((error) => { %>
+              <li><%= error.msg %></li>
+            <% }) %>
+          </ul>
+        <% } %>
         <label for="username">Username: 
           <input type="text" name="username" id="username">
         </label>
         <label for="password">Password:
-          <input type="text" name="password" id="password">
+          <input type="password" name="password" id="password">
         </label>
         <label for="confirm-password">Confirm password:
-          <input type="text" name="confirm-password" id="confirm-password">
+          <input type="password" name="confirm-password" id="confirm-password">
         </label>
         <button type="submit">Register</button>
       </form>
