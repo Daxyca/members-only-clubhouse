@@ -12,11 +12,11 @@ indexRouter.post("/messages/delete", indexController.messagesDeletePost);
 
 // Membership
 indexRouter.get("/membership", indexController.membershipGet);
-indexRouter.post("/membership/join", indexController.membershipJoinPost);
+indexRouter.post("/membership", indexController.membershipJoinPost);
 
 // Admin
 indexRouter.get("/admin", indexController.adminGet);
-indexRouter.post("/admin/grant", indexController.adminGrantPost);
+indexRouter.post("/admin", indexController.adminGrantPost);
 
 // Registration
 indexRouter.get("/register", indexController.registerGet);

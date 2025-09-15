@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("head") %>
+  <body>
+    <%- include("header") %>
+    <main>
+      <h1>Register</h1>
+      <form action="/register" method="post">
+        <label for="username">Username: 
+          <input type="text" name="username" id="username">
+        </label>
+        <label for="password">Password:
+          <input type="text" name="password" id="password">
+        </label>
+        <label for="confirm-password">Confirm password:
+          <input type="text" name="confirm-password" id="confirm-password">
+        </label>
+        <button type="submit">Register</button>
+      </form>
+    </main>
+  </body>
+</html>
