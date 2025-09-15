@@ -42,9 +42,27 @@ export function messagesNewGet(req, res) {
   res.render("messages/new")
 }
 
-export function messagesNewPost(req, res) {
-  
-}
+const messageValidation = [
+  body("title").trim(),
+  body("body").trim()
+    .isLength({ min: 10 })
+    .withMessage("Message should be at least 10 characters!"),
+];
+
+export const messagesNewPost = [
+  messageValidation,
+  async (req, res) => {
+    // Catch validation errors
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).render("messages/new", { errors: errors.array() });
+    }
+    // Pass validation
+    const data = matchedData(req);
+    await dbqueries.insertMessage(data.title, data.body, req.user.id);
+    res.redirect("/messages");
+  }
+];
 
 export function messagesDeletePost(req, res) {
   
