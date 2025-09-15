@@ -38,7 +38,7 @@ VALUES
   ('member title', 'member body', 2),
   ('admin title', 'admin body text', 3);
 
--- SELECT
+-- SELECT ROWS
 SELECT
   *
 FROM

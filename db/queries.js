@@ -5,8 +5,8 @@ export async function getAllMessages() {
   return rows;
 }
 
-export async function insertMessage(title, body) {
-  return await dbquery(`INSERT INTO messages (title, body) VALUES ($1, $2)`, [title, body]);
+export async function insertMessage(title, body, member_id) {
+  return await dbquery(`INSERT INTO messages (title, body, member_id) VALUES ($1, $2, $3)`, [title, body, member_id]);
 }
 
 export async function getUser(username) {
