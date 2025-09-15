@@ -19,11 +19,11 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
 ## Tasks
 
   - [/] Set up initial packages, readme, and project plan.
-  - [1] Draft database tables.
-    - [4] isMember should be granted after entering secret pass code.
-    - [8] isAdmin (optional) can be granted on sign-up, or another secret pass code, or manually editing the database.
-  - [2] Create database tables.
-  - [2] Create database scripts.
+  - [/] Draft database tables.
+    - [-] isMember should be granted after entering secret pass code.
+    - [-] isAdmin (optional) can be granted on sign-up, or another secret pass code, or manually editing the database.
+  - [/] Create database tables.
+  - [/] Create database scripts.
   - [x] Draft GET and POST routes.
     - [3] Create sign-up form. (GET/POST)
     - [5] Create log-in form. (GET/POST)

@@ -1,0 +1,49 @@
+-- DROP TABLES
+DROP TABLE members CASCADE;
+
+DROP TABLE messages;
+
+-- CREATE TABLES
+CREATE TABLE IF NOT EXISTS
+  members (
+    id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    username VARCHAR(255),
+    password VARCHAR(255),
+    isMember BOOLEAN,
+    isAdmin BOOLEAN
+  );
+
+CREATE TABLE IF NOT EXISTS
+  messages (
+    id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    title VARCHAR(255) NOT NULL,
+    body TEXT NOT NULL,
+    member_id INTEGER NOT NULL,
+    CONSTRAINT fk_member FOREIGN KEY (member_id) REFERENCES members (id) ON DELETE CASCADE
+  );
+
+-- INSERT ROWS
+INSERT INTO
+  members (username, password, isMember, isAdmin)
+VALUES
+  ('test', 'test', false, false),
+  ('member', 'member', true, false),
+  ('admin', 'admin', true, true);
+
+INSERT INTO
+  messages (title, body, member_id)
+VALUES
+  ('test title', 'test body', 1),
+  ('member title', 'member body', 2),
+  ('admin title', 'admin body text', 3);
+
+-- SELECT
+SELECT
+  *
+FROM
+  members;
+
+SELECT
+  *
+FROM
+  messages;
