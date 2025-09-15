@@ -1,7 +1,19 @@
-import query from "./index.js";
+import dbquery from "./index.js";
 
 export async function getAllMessages() {
-  const { rows } = await query("SELECT * FROM messages")
+  const { rows } = await dbquery(`SELECT * FROM messages`);
   return rows;
+}
+
+export async function insertMessage(title, body) {
+  return await dbquery(`INSERT INTO messages (title, body) VALUES ($1, $2)`, [title, body]);
+}
+
+export async function getUser(username) {
+  return await dbquery(`SELECT id FROM members WHERE username = $1`, [username])
+};
+
+export async function insertUser(username, password) {
+  return await dbquery(`INSERT INTO members (username, password) VALUES ($1, $2)`, [username, password]);
 }
 

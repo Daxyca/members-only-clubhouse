@@ -7,10 +7,10 @@ DROP TABLE messages;
 CREATE TABLE IF NOT EXISTS
   members (
     id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-    username VARCHAR(255),
+    username VARCHAR(255) UNIQUE,
     password VARCHAR(255),
-    isMember BOOLEAN,
-    isAdmin BOOLEAN
+    isMember BOOLEAN DEFAULT FALSE,
+    isAdmin BOOLEAN DEFAULT FALSE
   );
 
 CREATE TABLE IF NOT EXISTS
@@ -27,9 +27,11 @@ CREATE TABLE IF NOT EXISTS
 INSERT INTO
   members (username, password, isMember, isAdmin)
 VALUES
+  ('123456', '$2b$10$XQ6QUOyT96twPSowQ/kBzOo6u5tLjdQ5E5jNLYyxioFV3ksUgrVue', false, false),
   ('test', 'test', false, false),
   ('member', 'member', true, false),
   ('admin', 'admin', true, true);
+-- 
 
 INSERT INTO
   messages (title, body, member_id)

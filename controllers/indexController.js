@@ -1,11 +1,13 @@
-import { getAllMessages } from "../db/queries.js";
+import { body, matchedData, validationResult } from "express-validator";
+import * as dbqueries from "../db/queries.js";
+import bcrypt from "bcryptjs";
 
 export function indexGet(req, res) {
   res.render("index");
 }
 
 export async function messagesGet(req, res) {
-  const messages = await getAllMessages();
+  const messages = await dbqueries.getAllMessages();
   res.render("messages/index", { messages })
 }
 
@@ -41,9 +43,46 @@ export function registerGet(req, res) {
   res.render("register")
 }
 
-export function registerPost(req, res) {
-  
-}
+const registerValidation = [
+  body("username").trim()
+    .isLength({ min: 2 })
+    .withMessage("Username must be at least 2 characters long.").bail()
+    .isAlphanumeric()
+    .withMessage("Username must be alphanumeric!").bail()
+    .custom(async (username) => {
+      const { rows } = await dbqueries.getUser(username);
+      if (rows.length > 0) {
+        throw new Error("Username is already taken.");
+      }
+      return true;
+    }),
+  body("password").trim()
+    .isLength({ min: 6 }).bail({ level: "request"})
+    .withMessage("Password must be at least 6 characters long."),
+  body("confirm-password").trim()
+    .custom((password, { req }) => {
+      if (password !== req.body.password) {
+        throw new Error("Passwords do not match.");
+      }
+      return true;
+    }),
+];
+
+export const registerPost = [
+  registerValidation,
+  async (req, res) => {
+    // Catch validation errors
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).render("register", { errors: errors.array() });
+    }
+    // Pass validation
+    const data = matchedData(req);
+    const passwordHash = await bcrypt.hash(data.password, 10);
+    await dbqueries.insertUser(data.username, passwordHash);
+    res.render("login", { success: "Successfully registered. You may now log in." });
+  }
+];
 
 export function loginGet(req, res) {
   res.render("login")
