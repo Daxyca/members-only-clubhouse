@@ -34,13 +34,13 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
     - GET requests
       - [/] Message Board
     - POST requests
-      - [x] New Message
-      - [x] Delete Message
-      - [x] Join Member
-      - [x] Grant Admin
       - [x] Register User
         - [3] Use `bcrypt` to secure passwords.
       - [x] Login User
+      - [x] New Message
+      - [x] Join Member
+      - [x] Grant Admin
+      - [x] Delete Message
   - [3] Use `bcrypt` to secure passwords.
   - [x] Update views for message board.
   - [3] Add custom validator to confirm password field.
