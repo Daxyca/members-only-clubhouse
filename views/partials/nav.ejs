@@ -26,8 +26,10 @@
         </a>
       <% } %>
     </li>
-    <li><a href="/logout">
-        Logout
-    </a></li>
+    <% if (locals.currentUser) { %>
+      <li><a href="/logout">
+          Logout
+      </a></li>
+    <% } %>
   </ul>
 </nav>
