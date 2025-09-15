@@ -30,14 +30,19 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
     - [/] Create new-message form. (GET/POST)
   - [/] Create routes. (Use res.send() as placeholder.)
   - [/] Create sign-up form.
-  - [x] Add controller and create query functions for POST requests.
-    - [x] New Message
-    - [x] Delete Message
-    - [x] Join Member
-    - [x] Grant Admin
-    - [x] Register User
-    - [x] Login User
+  - [x] Add controller and create query functions for 
+    - GET requests
+      - [x] Message Board
+    - POST requests
+      - [x] New Message
+      - [x] Delete Message
+      - [x] Join Member
+      - [x] Grant Admin
+      - [x] Register User
+        - [3] Use `bcrypt` to secure passwords.
+      - [x] Login User
   - [3] Use `bcrypt` to secure passwords.
+  - [x] Update views for message board.
   - [3] Add custom validator to confirm password field.
   - [4] Membership should be granted after entering secret pass code.
   - [x] Membership is not needed to create messages.
