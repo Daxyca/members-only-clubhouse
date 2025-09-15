@@ -72,17 +72,49 @@ export function membershipGet(req, res) {
   res.render("membership")
 }
 
-export function membershipJoinPost(req, res) {
-  
-}
+const membershipCodeValidation = [
+  body("membership-code")
+    .matches(process.env.MEMBERSHIP_CODE)
+    .withMessage("Invalid membership code.")
+];
+
+export const membershipJoinPost = [
+  membershipCodeValidation,
+  async (req, res) => {
+    // Catch validation errors
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).render("membership", { errors: errors.array() });
+    }
+    // Pass validation
+    await dbqueries.updateIsMember(req.user.id);
+    res.redirect("/messages");
+  }
+];
 
 export function adminGet(req, res) {
   res.render("admin")
 }
 
-export function adminGrantPost(req, res) {
-  
-}
+const adminCodeValidation = [
+  body("admin-code")
+    .matches(process.env.ADMIN_CODE)
+    .withMessage("Invalid admin code.")
+];
+
+export const adminGrantPost = [
+  adminCodeValidation,
+  async (req, res) => {
+    // Catch validation errors
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).render("admin", { errors: errors.array() });
+    }
+    // Pass validation
+    await dbqueries.updateIsAdmin(req.user.id);
+    res.redirect("/messages");
+  }
+];
 
 export function registerGet(req, res) {
   res.render("register")

@@ -35,6 +35,8 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
   - [/] Create new-message form.
   - [/] Create new-message button/link that leads to the form.
   - [/] Add authentication.
+  - [/] Membership should be granted after entering secret pass code.
+  - [/] isAdmin can be granted on sign-up, or another secret pass code, or manually editing the database.
 
 ## Pending
 
@@ -46,17 +48,15 @@ An exclusive clubhouse where your members can write anonymous posts. Inside the 
         - [/] Use `bcrypt` to secure passwords.
       - [/] Login User
       - [/] New Message
-      - [x] Join Member
-      - [x] Grant Admin
+      - [/] Join Member
+      - [/] Grant Admin
       - [x] Delete Message
   - [-] Update views for message board.
     - [/] Get all messages and view.
     - [x] Show author and date.
     - [x] Anonymize author and hide date for non-members.
     - [x] Show author and date for members.
-  - [4] Membership should be granted after entering secret pass code.
   - [7] Message author and date must be hidden from non-members.
-  - [8] isAdmin can be granted on sign-up, or another secret pass code, or manually editing the database.
   - [9] Admin can see delete message button.
   - [9] Admin can delete messages.
   - [x] Create views.

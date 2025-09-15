@@ -21,3 +21,10 @@ export async function insertUser(username, password) {
   return await dbquery(`INSERT INTO members (username, password) VALUES ($1, $2)`, [username, password]);
 }
 
+export async function updateIsMember(id) {
+  return await dbquery(`UPDATE members SET is_member = TRUE WHERE id = $1`, [id]);
+}
+
+export async function updateIsAdmin(id) {
+  return await dbquery(`UPDATE members SET is_admin = TRUE WHERE id = $1`, [id]);
+}

@@ -9,8 +9,8 @@ CREATE TABLE IF NOT EXISTS
     id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
     username VARCHAR(255) UNIQUE,
     password VARCHAR(255),
-    is_member BOOLEAN DEFAULT FALSE,
-    is_admin BOOLEAN DEFAULT FALSE
+    is_member BOOLEAN DEFAULT false,
+    is_admin BOOLEAN DEFAULT false
   );
 
 CREATE TABLE IF NOT EXISTS
@@ -28,8 +28,8 @@ INSERT INTO
   members (username, password, is_member, is_admin)
 VALUES
   ('user', '$2b$10$XQ6QUOyT96twPSowQ/kBzOo6u5tLjdQ5E5jNLYyxioFV3ksUgrVue', false, false),
-  ('member', '$2b$10$XQ6QUOyT96twPSowQ/kBzOo6u5tLjdQ5E5jNLYyxioFV3ksUgrVue', true, false),
-  ('admin', '$2b$10$XQ6QUOyT96twPSowQ/kBzOo6u5tLjdQ5E5jNLYyxioFV3ksUgrVue', true, true);
+  ('member', '$2b$10$XQ6QUOyT96twPSowQ/kBzOo6u5tLjdQ5E5jNLYyxioFV3ksUgrVue', false, false),
+  ('admin', '$2b$10$XQ6QUOyT96twPSowQ/kBzOo6u5tLjdQ5E5jNLYyxioFV3ksUgrVue', false, false);
 
 INSERT INTO
   messages (title, body, member_id)
@@ -37,6 +37,16 @@ VALUES
   ('test title', 'test body', 1),
   ('member title', 'member body', 2),
   ('admin title', 'admin body text', 3);
+
+-- UPDATE ROW
+
+UPDATE members
+SET is_member = TRUE
+WHERE id >= 2;
+
+UPDATE members
+SET is_admin = TRUE
+WHERE id = 3;
 
 -- SELECT ROWS
 SELECT

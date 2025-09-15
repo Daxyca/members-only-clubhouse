@@ -7,16 +7,21 @@
       <li><a href="/messages/new">
           New Message
       </a></li>
-      <li><a href="/membership">
-          Membership
+      <% if (!locals.currentUser.is_member) { %>
+        <li><a href="/membership">
+            Membership
         </a></li>
-      <li><a href="/admin">
+      <% } %>
+      <% if (locals.currentUser.is_member && !locals.currentUser.is_admin) { %>
+        <li><a href="/admin">
           Admin
+        </a></li>
+      <% } %>
+    <% } else { %>
+      <li><a href="/register">
+        Register
       </a></li>
     <% } %>
-    <li><a href="/register">
-        Register
-    </a></li>
     <li>
       <% if (locals.currentUser) { %>
         <p class="username-text"><%= currentUser.username %></p>
